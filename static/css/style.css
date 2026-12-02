@@ -184,3 +184,151 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* rounded media */
 .project-body figure.grid-6 > img { border-radius: 8px; }
 .project-body figure.diagram img, .project-body figure.anim svg, .project-body figure.grid-2.gripper > img.cad { border-radius: 0; }
+
+/* projects with sub-pages: the plain text sub-nav (sticky under the top edge while the page scrolls) */
+.subnav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 28px; padding: 14px 0 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.subnav a { color: var(--ink-2); }
+.subnav a:hover { color: var(--ink); }
+.subnav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 9px; }
+.facts.big strong { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.facts.big { gap: 24px 40px; }
+@media (max-width: 700px) { .subnav { gap: 4px 18px; } }
+
+/* wet-lab overview: the whole-run player, the lab map, the route chains, the sub-page tiles */
+.project-body figure.lab-map svg { width: 100%; max-width: 860px; height: auto; font-family: inherit; }
+.routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; margin: 1.6em 0 1.4em; max-width: none !important; }
+.route { border-top: 1px solid var(--line); padding-top: 16px; }
+.route-name { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.route-name strong { font-size: 1.15rem; }
+.route-name span { color: var(--ink-2); }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; margin-top: 14px; }
+.chain span { position: relative; padding: 4px 10px; border: 1px solid var(--ink); border-radius: 999px; white-space: nowrap; }
+.chain span + span { margin-left: 30px; }
+.chain span + span::before { content: "→"; position: absolute; left: -24px; top: 50%; transform: translateY(-52%); color: var(--ink-2); }
+.route-note { color: var(--ink-2); margin-top: 14px; }
+.tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; }
+.subtiles { margin-top: 1.4em; max-width: none !important; }
+.subtiles .tile h3 { font-size: 1.1rem; }
+@media (max-width: 960px) { .routes { grid-template-columns: 1fr; } .tiles.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .tiles.three { grid-template-columns: 1fr; } }
+.prose a.tile { text-decoration: none; }
+.prose a.tile:hover { color: inherit; }
+.prose a.tile p { color: var(--ink-2); }
+.prose a.tile:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+.hero-watch { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.hero-watch a { font-weight: 600; }
+.hero-watch span { color: var(--ink-2); }
+.project-body > p.wide { max-width: none; }
+.nb { white-space: nowrap; }   /* a hyphenated name that must not break across lines (HIL-SERL) */
+
+/* wet-lab sub-pages: manipulation */
+.project-body figure.follow video { width: 100%; height: auto; border-radius: var(--radius); background: var(--panel); }
+.cycle { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; margin: 1.6em 0 1em; max-width: none !important; }
+.cycle .stage { position: relative; }
+.cycle .stage + .stage::before { content: "→"; position: absolute; left: -21px; top: 3.1rem; color: var(--ink-2); font-size: 1.1rem; }
+.cycle img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; }
+.cycle h3 { font-size: 1.05rem; margin-top: 12px; }
+.cycle p { margin-top: 6px; line-height: 1.45; }
+.cycle p.if { color: var(--ink-2); }
+.project-body > p.note { color: var(--ink-2); }
+.project-body figure.see { margin-top: 1em; }
+.project-body figure.see > img { aspect-ratio: 16 / 9; }
+/* the station figure, "One cycle, five stations": three numbered steps down a rail that ends in the pick, each step's
+   line above its row of pictures; stations are the columns (subgrid keeps their rows level). The markup is station by
+   station, so a phone shows the steps as a list and then one row of three pictures per station */
+.project-body figure.pose-grid { --rail: 40px; --flow: #8c8c8c; display: grid; grid-template-columns: var(--rail) repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(9, auto); column-gap: 12px; row-gap: 0; }
+.pose-grid .pg-rail { grid-column: 1; grid-row: 2 / 9; position: relative; }
+.pose-grid .pg-rail::before { content: ""; position: absolute; left: calc(50% - 1px); top: 30px; bottom: 14px; border-left: 2px solid var(--flow); }
+.pose-grid .pg-step { grid-column: 1 / -1; grid-row: var(--row); display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: 12px; align-items: start; margin: 28px 0 10px; position: relative; z-index: 1; }
+.pose-grid .pg-rail + .pg-step { margin-top: 12px; }
+.pose-grid .pg-n { justify-self: center; width: 26px; height: 26px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 0.95rem; font-weight: 600; line-height: 1; }
+.pose-grid .pg-step strong { margin-right: 8px; }
+.pose-grid .pg-t { color: var(--ink-2); }
+.pose-grid .pg-end { margin-top: 16px; margin-bottom: 0; }
+.pose-grid .pg-end .pg-n { width: 0; height: 0; border: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 11px solid var(--flow); border-radius: 0; background: none; margin-top: 8px; }
+.pose-grid .pg-col { grid-column: var(--col); grid-row: 1 / span 7; display: grid; grid-template-rows: subgrid; }
+.pose-grid .pg-col > h3 { grid-row: 1; font-size: 1rem; font-weight: 600; align-self: end; }
+.pose-grid .pg-cell:nth-of-type(1) { grid-row: 3; }
+.pose-grid .pg-cell:nth-of-type(2) { grid-row: 5; }
+.pose-grid .pg-cell:nth-of-type(3) { grid-row: 7; }
+.pose-grid .pg-cell img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; background: var(--panel); }
+.pose-grid .pg-cell p { margin-top: 6px; color: var(--ink-2); line-height: 1.35; }
+.pose-grid figcaption { grid-column: 1 / -1; grid-row: 9; margin-top: 18px; }
+@media (max-width: 760px) {
+  .project-body figure.pose-grid { --rail: 30px; grid-template-columns: var(--rail) minmax(0, 1fr); grid-template-rows: none; column-gap: 10px; }
+  .pose-grid .pg-rail { grid-row: 1 / 4; }   /* the three steps: the line ends in the arrowhead beside the pick */
+  .pose-grid .pg-rail::before { top: 20px; bottom: -10px; }
+  .pose-grid .pg-step { grid-row: var(--m); column-gap: 10px; margin: 0 0 14px; }
+  .pose-grid .pg-rail + .pg-step { margin-top: 0; }
+  .pose-grid .pg-step strong { display: block; }
+  .pose-grid .pg-end { margin-bottom: 6px; }
+  .pose-grid .pg-col { grid-column: 1 / -1; grid-row: auto; grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 8px; align-items: start; margin-top: 18px; counter-reset: pgc; }
+  .pose-grid .pg-col > h3 { grid-column: 1 / -1; grid-row: auto; margin-bottom: 8px; }
+  .pose-grid .pg-cell:nth-of-type(n) { grid-row: auto; position: relative; counter-increment: pgc; }
+  .pose-grid .pg-cell::before { content: counter(pgc); position: absolute; left: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); color: var(--ink); font-size: 0.95rem; font-weight: 600; line-height: 1; display: grid; place-items: center; }
+  .pose-grid figcaption { grid-row: auto; }
+}
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin: 1.4em 0 1.6em; max-width: none !important; }
+.flow > div { position: relative; border-top: 1px solid var(--ink); padding-top: 12px; }
+.flow > div + div::before { content: "→"; position: absolute; left: -26px; top: 10px; color: var(--ink-2); }
+.flow p { color: var(--ink-2); margin-top: 6px; }
+/* the learned place's three blocks with a video on top each; the arrow sits between the videos */
+.project-body figure.flow.vids { margin: 1.6em 0 2em; row-gap: 12px; }
+.flow.vids > div { border-top: 0; padding-top: 0; }
+.flow.vids > div + div::before { display: none; }
+.flow.vids .v { position: relative; margin-bottom: 14px; }
+.flow.vids .v video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; background: var(--panel); }
+.flow.vids > div + div .v::before { content: "→"; position: absolute; left: -26px; top: 50%; transform: translateY(-50%); color: var(--ink-2); }
+.flow.vids strong { display: block; }
+.flow.vids figcaption { grid-column: 1 / -1; }
+/* the training and deployment chart: the wide drawing where its text stays full size, else the tall one */
+.project-body figure.td-chart { margin: 1.4em 0 2.2em; }
+.td-chart svg { width: 100%; height: auto; display: block; font-family: inherit; overflow: visible; }
+.td-chart .td-tall { display: none; max-width: 400px; }
+@media (max-width: 1179px) { .td-chart .td-wide { display: none; } .td-chart .td-tall { display: block; } }
+details.data { margin-top: 0.4em; }
+details.data summary { cursor: pointer; color: var(--ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; width: max-content; }
+details.data table { margin-top: 0.8em; }
+.chart-tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--bg); padding: 6px 10px; border-radius: 6px; font-size: 0.95rem; line-height: 1.35; max-width: 280px; opacity: 0; transition: opacity .08s; }
+.chart-tip.on { opacity: 1; }
+@media (max-width: 960px) {
+  .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cycle .stage + .stage::before { display: none; }
+  .flow { grid-template-columns: 1fr; }
+  .flow.vids > div + div .v::before { display: none; }
+  .flow > div + div::before { display: none; }
+}
+
+/* wet-lab sub-pages: planning: one request animated through the planner (media_src/lab/plan_anim.py draws it wide
+   and tall, js/plan-anim.js plays it) */
+.project-body figure.pa { margin: 0 0 2.4em; }
+.pa-bar { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; }
+.pa-scenes { display: flex; flex-wrap: wrap; gap: 8px; }
+.pa-scenes button, .pa-play { font: inherit; font-size: 0.95rem; line-height: 1; color: var(--ink-2); background: none; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.pa-scenes button { display: inline-flex; align-items: center; gap: 8px; padding: 5px 15px 5px 5px; }
+.pa-scenes button b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--panel); color: var(--ink); font-weight: 600; }
+.pa-scenes button.done { color: var(--ink); }
+.pa-scenes button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.pa-scenes button.on b { background: var(--bg); }
+.pa-scenes button:hover, .pa-play:hover { border-color: var(--ink); }
+.pa-play { margin-left: auto; padding: 11px 18px; color: var(--ink); }
+.pa-cap { margin: 16px 0 18px; font-size: 1.2rem; line-height: 1.4; min-height: 2.8em; max-width: 62ch; }
+.pa-cap b { display: none; font-weight: 600; }
+.pa-stage svg { width: 100%; height: auto; display: block; font-family: inherit; overflow: visible; user-select: none; -webkit-user-select: none; }
+.pa-stage .pa-tall { display: none; max-width: 440px; }
+.pa-wait .pa-stage svg { visibility: hidden; }
+@media (max-width: 1179px) {
+  .pa-stage .pa-wide { display: none; }
+  .pa-stage .pa-tall { display: block; }
+  .pa-bar { flex-wrap: nowrap; gap: 8px; }
+  .pa-scenes { gap: 4px; flex-wrap: nowrap; }
+  .pa-scenes button { padding: 4px; }
+  .pa-scenes button b { width: 24px; height: 24px; }
+  .pa-scenes button span { display: none; }
+  .pa-play { flex: none; width: 34px; height: 34px; padding: 0; font-size: 0; display: grid; place-items: center; }
+  .pa-play::before { content: "\25B6"; font-size: 0.8rem; }
+  .pa-play[data-on="1"]::before { content: "\275A\275A"; font-size: 0.7rem; letter-spacing: 1px; }
+  .pa-cap { font-size: 1.1rem; min-height: 7em; }
+  .pa-cap b { display: inline; }
+}

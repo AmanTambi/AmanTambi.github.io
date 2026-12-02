@@ -1,36 +1,58 @@
 {% extends "base.html" %}
 {% import "_media.html" as med %}
-{% block title %}{{ project.title }} · {{ site.name }}{% endblock %}
-{% block description %}{{ project.summary }}{% endblock %}
+{# A project page, or (page set) one sub-page of a project with sub-pages; subnav lists the project's pages. #}
+{% set doc = page or project %}
+{% block title %}{{ doc.title }}{% if page %} · {{ project.short or project.title }}{% endif %} · {{ site.name }}{% endblock %}
+{% block description %}{{ doc.summary or project.summary }}{% endblock %}
 {% block content %}
 <article class="project wrap">
-  <p class="crumbs"><a href="/#work">Work</a> &nbsp;/&nbsp; {{ project.org }}</p>
-  <h1>{{ project.title }}</h1>
-  <p class="summary">{{ project.summary }}</p>
+  <p class="crumbs"><a href="/#work">Work</a> &nbsp;/&nbsp; {% if page %}<a href="{{ project.url }}">{{ project.short or project.title }}</a>{% else %}{{ project.org }}{% endif %}</p>
+  <h1>{{ doc.title }}</h1>
+  {% if doc.summary and doc.page_summary is not sameas false %}<p class="summary">{{ doc.summary }}</p>{% endif %}
+  {% if not page %}
   <p class="meta-row">
     <span>{{ project.org }}</span>{% if project.role %}<span>{{ project.role }}</span>{% endif %}<span>{{ project.period }}</span>{% if project.venue %}<span>{{ project.venue }}</span>{% endif %}
     {% for l in project.links %}<a class="u" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
   </p>
+  {% endif %}
 
-  {% set hero = project.hero or project.media %}
+  {% if subnav %}
+  <nav class="subnav" aria-label="{{ project.short or project.title }}">
+    {% for s in subnav %}<a href="{{ s.url }}"{% if s.url == page_url %} aria-current="page"{% endif %}>{{ s.label }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+
+  {% set hero = doc.hero or (project.media if not page else none) %}
+  {% if hero %}
   <figure class="project-hero"{% if hero.aspect %} style="--hero-aspect: {{ hero.aspect }}"{% endif %}>
     {{ med.media(hero, controls=(hero.type == 'video' and hero.controls)) }}
     {% if hero.caption %}<figcaption>{{ hero.caption }}</figcaption>{% endif %}
   </figure>
+  {% if hero.full %}
+  <p class="hero-watch"><a class="u" href="{{ hero.full }}" data-full-video="{{ hero.full }}"{% if hero.full_poster %} data-poster="{{ hero.full_poster }}"{% endif %}>{{ hero.full_label or 'Watch the whole video' }}</a>{% if hero.full_note %}<span>{{ hero.full_note }}</span>{% endif %}</p>
+  {% endif %}
+  {% endif %}
 
-  {% if project.highlights %}
-  <ul class="facts">
-    {% for h in project.highlights %}<li><strong>{{ h.value }}</strong><span>{{ h.label }}</span></li>{% endfor %}
+  {% if doc.highlights %}
+  <ul class="facts{% if doc.highlights_big %} big{% endif %}">
+    {% for h in doc.highlights %}<li><strong>{{ h.value }}</strong><span>{{ h.label }}</span></li>{% endfor %}
   </ul>
   {% endif %}
 
   <div class="prose project-body">
-    {{ project.body_html|safe }}
+    {{ doc.body_html|safe }}
   </div>
 
+  {% if subnav %}
+  <nav class="project-nav" aria-label="{{ project.short or project.title }}">
+    {% if sub_prev %}<a href="{{ sub_prev.url }}">← {{ sub_prev.nav }}</a>{% else %}<span></span>{% endif %}
+    {% if sub_next %}<a href="{{ sub_next.url }}">Next: {{ sub_next.nav }} →</a>{% endif %}
+  </nav>
+  {% else %}
   <nav class="project-nav" aria-label="More projects">
     {% if prev %}<a href="{{ prev.url }}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}
     {% if next %}<a href="{{ next.url }}">{{ next.title }} →</a>{% endif %}
   </nav>
+  {% endif %}
 </article>
 {% endblock %}

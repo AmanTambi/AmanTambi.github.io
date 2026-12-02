@@ -12,3 +12,6 @@ TODO.md
 RESEARCH.md
 content/drafts/
 _unused_media/
+
+# Media production: scripts, sources and intermediate files (finished media goes to static/media/)
+media_src/
